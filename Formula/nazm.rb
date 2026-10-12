@@ -2,9 +2,8 @@ class Nazm < Formula
   desc "Natively compiled language with specified semantics (0.9.0 preview)"
   homepage "https://nazm.dev"
   url "https://github.com/Nazm-Lang/nazm/releases/download/v0.9.0/nazm-aarch64-apple-darwin.tar.gz"
-  version "0.9.0"
   sha256 "e10cf6e8218266133eba2e44ca4e4f42e03470a52f52bc3534e9f5a2f4caebb5"
-  license "Apache-2.0 WITH LLVM-exception"
+  license "Apache-2.0" => { with: "LLVM-exception" }
 
   depends_on arch: :arm64
   depends_on :macos
