@@ -1,8 +1,8 @@
 class Nazm < Formula
-  desc "Natively compiled language with specified semantics (0.9.0 preview)"
+  desc "Natively compiled language with specified semantics (0.10.0 preview)"
   homepage "https://nazm.dev"
-  url "https://github.com/Nazm-Lang/nazm/releases/download/v0.9.0/nazm-aarch64-apple-darwin.tar.gz"
-  sha256 "e10cf6e8218266133eba2e44ca4e4f42e03470a52f52bc3534e9f5a2f4caebb5"
+  url "https://github.com/Nazm-Lang/nazm/releases/download/v0.10.0/nazm-aarch64-apple-darwin.tar.gz"
+  sha256 "d169761e8cbe071ad2295ff5701dd2881e6ad72265a69e8569ff5ee03a0edb7d"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   depends_on arch: :arm64
@@ -24,7 +24,7 @@ class Nazm < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/nazm --version")
-    (testpath/"hello.nz").write "fn main() -> Int { 40 + 2 }\n"
+    (testpath/"hello.nz").write "fn main() { println(40 + 2) }\n"
     assert_equal "42", shell_output("#{bin}/nazm run #{testpath}/hello.nz").strip
   end
 end
