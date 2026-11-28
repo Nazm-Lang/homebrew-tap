@@ -1,15 +1,24 @@
 class Nazm < Formula
-  desc "Natively compiled language with specified semantics (0.10.0 preview)"
+  desc "Natively compiled language with specified semantics (0.11.0 preview)"
   homepage "https://nazm.dev"
-  url "https://github.com/Nazm-Lang/nazm/releases/download/v0.10.0/nazm-aarch64-apple-darwin.tar.gz"
-  sha256 "d169761e8cbe071ad2295ff5701dd2881e6ad72265a69e8569ff5ee03a0edb7d"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
-  depends_on arch: :arm64
   depends_on :macos
 
+  if Hardware::CPU.arm?
+    url "https://github.com/Nazm-Lang/nazm/releases/download/v0.11.0/nazm-aarch64-apple-darwin.tar.gz"
+    sha256 "6ee5c4e889f8e4fb707aa95d7dfae1e708cce11789f000e7cdbed5d3d70f32be"
+  else
+    url "https://github.com/Nazm-Lang/nazm/releases/download/v0.11.0/nazm-x86_64-apple-darwin.tar.gz"
+    sha256 "eb55711cb4b2098d11dd94016f89ceaa19382aac45a203786dd323796f3bef65"
+  end
+
   def install
-    bin.install "bin/nazm", "bin/nazm-mcp"
+    # `nazm` finds its stages (libexec/nazm/) beside the bin/ it runs from, which Homebrew's symlinks
+    # would hide: keep the archive's layout whole under libexec and point NAZM_LIBEXEC at it.
+    libexec.install "bin", "libexec"
+    (bin/"nazm").write_env_script libexec/"bin/nazm", NAZM_LIBEXEC: libexec/"libexec/nazm"
+    (bin/"nazm-mcp").write_env_script libexec/"bin/nazm-mcp", NAZM_LIBEXEC: libexec/"libexec/nazm"
     doc.install "README.md", "INSTALL.txt", "NOTICE", "THIRD-PARTY-NOTICES.md", Dir["docs/*"]
     prefix.install "LICENSE", "LICENSE-CC-BY-4.0"
   end
@@ -17,7 +26,7 @@ class Nazm < Formula
   def caveats
     <<~EOS
       `nazm build` compiles through clang: install the Xcode Command Line Tools
-      (xcode-select --install). `nazm run`, `check`, `test`, `fmt` and the
+      (xcode-select --install). `nazm run --interpret`, `check`, `fmt` and the
       language server need nothing else.
     EOS
   end
@@ -25,6 +34,6 @@ class Nazm < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/nazm --version")
     (testpath/"hello.nz").write "fn main() { println(40 + 2) }\n"
-    assert_equal "42", shell_output("#{bin}/nazm run #{testpath}/hello.nz").strip
+    assert_equal "42", shell_output("#{bin}/nazm run --interpret #{testpath}/hello.nz").strip
   end
 end
