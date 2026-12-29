@@ -1,16 +1,16 @@
 class Nazm < Formula
-  desc "Natively compiled language with specified semantics (0.12.0 preview)"
+  desc "Natively compiled language with specified semantics (0.13.0 preview)"
   homepage "https://nazm.dev"
   license "Apache-2.0" => { with: "LLVM-exception" }
 
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/Nazm-Lang/nazm/releases/download/v0.12.0/nazm-aarch64-apple-darwin.tar.gz"
-    sha256 "0d5452d031d6ed42ee41a70766e038101357a9ce5636b06e8087dd1dd22ad209"
+    url "https://github.com/Nazm-Lang/nazm/releases/download/v0.13.0/nazm-aarch64-apple-darwin.tar.gz"
+    sha256 "a85c832165ed5dd5e9e216bb8e26f74c9a540c2af217a35f9ff0899177ddc9f5"
   else
-    url "https://github.com/Nazm-Lang/nazm/releases/download/v0.12.0/nazm-x86_64-apple-darwin.tar.gz"
-    sha256 "d35fafea9207c536bf3d61fcc24e3e721ce75ed257eba49c725884ead3228518"
+    url "https://github.com/Nazm-Lang/nazm/releases/download/v0.13.0/nazm-x86_64-apple-darwin.tar.gz"
+    sha256 "798532db4d6dbd96472c25869581d7a22322815a86a3bd6e4daff0dd286eac27"
   end
 
   def install
